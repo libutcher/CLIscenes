@@ -16,6 +16,7 @@ test("an image prompt waits for the reader, with its areas over the buttons they
 
   await page.getByRole("button", { name: "Play" }).click();
   await expect(prompt).toBeVisible({ timeout: 10_000 });
+  await expect.poll(() => prompt.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.getByRole("region", { name: "Outside the terminal" })).toContainText("Simulated");
   await expect(page.getByRole("button", { name: "Waiting for your action" })).toBeVisible();
 
@@ -39,6 +40,7 @@ test("an image prompt waits for the reader, with its areas over the buttons they
   const approved = page.getByRole("img", { name: /fingerprint is read/ });
   await expect(approved).toBeVisible();
   await expect(approved).toHaveAttribute("src", /prompt\.svg$/);
+  await expect.poll(() => approved.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(approved).toBeHidden({ timeout: 10_000 });
   await expect(terminal).toContainText("Approved with Touch ID", { timeout: 10_000 });
   await expect(terminal).toContainText("Internal tools", { timeout: 10_000 });
@@ -65,4 +67,18 @@ test("readers who ask for reduced motion get the still copy of the animation", a
   await page.getByRole("button", { name: "Approve with Touch ID" }).click({ timeout: 10_000 });
   const approved = page.getByRole("img", { name: /fingerprint is read/ });
   await expect(approved).toHaveAttribute("src", /prompt\.reduced-motion\.svg$/);
+  await expect.poll(() => approved.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+});
+
+test("the iframe loads and decodes the prompt image", async ({ page }) => {
+  await page.goto("embed-example.html");
+  const frame = page.frameLocator("iframe");
+  await frame.getByRole("button", { name: "Play" }).click();
+  const prompt = frame.getByRole("img", { name: /YourApp asks to confirm/ });
+  await expect(prompt).toBeVisible({ timeout: 10_000 });
+  await expect.poll(() => prompt.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await frame.getByRole("button", { name: "Approve with Touch ID" }).click();
+  const approved = frame.getByRole("img", { name: /fingerprint is read/ });
+  await expect(approved).toBeVisible();
+  await expect.poll(() => approved.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
 });
