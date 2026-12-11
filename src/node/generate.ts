@@ -132,7 +132,9 @@ export async function buildDemo(sourceFile: string): Promise<GeneratedDemo> {
       if (existing) return existing.to;
       // The reduced-motion copy sits next to the image: x.svg → x.reduced-motion.svg.
       const logical = reducedMotion ? checked.logical.replace(/(\.[^./\\]+)$/, ".reduced-motion$1") : checked.logical;
-      const variant = animation ? `${animation}${reducedMotion ? "\0reduced" : ""}` : "";
+      const variant = animation
+        ? `${path.relative(realpathSync(sourceDir), animation).split(path.sep).join("/")}${reducedMotion ? "\0reduced" : ""}`
+        : "";
       const to = assetOutputPath(sourceDir, logical, new Set(assets.map((a) => a.to)), variant);
       assets.push({ from: checked.real, src, to, ...(animation ? { animation } : {}), ...(reducedMotion ? { reducedMotion } : {}) });
       return to;
@@ -271,14 +273,14 @@ export function resolveAsset(
  * Where a referenced file goes in the output. Files keep their path relative
  * to the source file (a leading `assets/` is not repeated), so same-named
  * files in different folders stay apart. If the preferred path is already
- * taken by a different file, a short hash of the file's location is added.
+ * taken by a different file, a short hash of the source-relative path and variant is added.
  */
 export function assetOutputPath(sourceDir: string, from: string, taken: Set<string>, variant = ""): string {
   const relative = path.relative(sourceDir, from).split(path.sep).join("/");
   const preferred = `assets/${relative.replace(/^assets\//, "")}`;
   if (!taken.has(preferred)) return preferred;
   // `variant` keeps one image with and without an animation apart.
-  const hash = createHash("sha256").update(from + "\0" + variant).digest("hex").slice(0, 8);
+  const hash = createHash("sha256").update(relative + "\0" + variant).digest("hex").slice(0, 8);
   return `${path.posix.dirname(preferred)}/${hash}-${path.basename(from)}`;
 }
 

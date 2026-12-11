@@ -39,7 +39,9 @@ async function load(requested: string | null): Promise<Loaded> {
 }
 
 async function fetchJson<T>(url: URL): Promise<T> {
-  const response = await fetch(url);
+  // Manifests refer to generated assets from the current deployment. Revalidate
+  // them rather than using a fresh-looking cached manifest from an older build.
+  const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Could not load ${url.pathname} (${response.status}).`);
   return response.json() as Promise<T>;
 }
