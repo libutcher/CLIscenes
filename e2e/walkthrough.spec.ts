@@ -74,7 +74,7 @@ test("choosing Cancel jumps to the other path", async ({ page }) => {
 
 test.describe("host-controlled theme", () => {
   const surface = (page: import("@playwright/test").Page) =>
-    page.locator(".cs-walkthrough").evaluate((el) => getComputedStyle(el).backgroundColor);
+    page.locator(".cs-player").evaluate((el) => getComputedStyle(el).backgroundColor);
   const WHITE = "rgb(255, 255, 255)";
 
   test("?theme=dark overrides a light system setting, and messages switch it live", async ({ page }) => {
@@ -139,8 +139,47 @@ test("player styles are applied to controls and the step list", async ({ page })
   await page.goto(`?demo=${DEMO}`);
   const play = page.getByRole("button", { name: "Play" });
   await expect(play).toBeVisible();
-  expect(await play.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("8px");
+  expect(await play.evaluate((el) => getComputedStyle(el).borderRadius)).toBe("5px");
   const list = page.getByRole("navigation", { name: "Walkthrough steps" }).locator("ol");
   expect(await list.evaluate((el) => getComputedStyle(el).display)).toBe("flex");
   expect(await list.evaluate((el) => getComputedStyle(el).listStyleType)).toBe("none");
+});
+
+test("the terminal follows host theme changes and hides the vendor start overlay", async ({ page }) => {
+  await page.goto(`?demo=${DEMO}&embed=1&theme=light`);
+  const terminal = page.locator(".cs-terminal .ap-player");
+  await expect(terminal).toBeVisible();
+  await expect(terminal.locator(".ap-overlay-start")).toBeAttached();
+  await expect(terminal.locator(".ap-overlay-start")).toHaveCSS("display", "none");
+  await expect(terminal).toHaveCSS("background-color", "rgb(246, 247, 249)");
+  await page.evaluate(() => window.postMessage({ type: "cliscenes:set-theme", theme: "dark" }, "*"));
+  await expect(terminal).toHaveCSS("background-color", "rgb(18, 21, 27)");
+  await expect(page.getByRole("button", { name: "Play" })).toBeEnabled();
+});
+
+test("the embedded player fits a narrower host and reports its smaller height", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 1000 });
+  await page.goto("embed-example.html");
+  const frame = page.frameLocator("iframe");
+  await expect(frame.locator(".ap-player")).toBeVisible();
+  const iframe = page.locator("iframe");
+  const contentHeight = () => iframe.evaluate((el) => {
+    const frame = el as HTMLIFrameElement;
+    return {
+      set: parseFloat(frame.style.height),
+      content: Math.ceil(frame.contentDocument!.getElementById("root")!.getBoundingClientRect().height),
+    };
+  });
+  await expect.poll(async () => {
+    const h = await contentHeight();
+    return Math.abs(h.set - h.content);
+  }).toBeLessThanOrEqual(1);
+  const wide = (await contentHeight()).set;
+  await page.setViewportSize({ width: 500, height: 1000 });
+  await expect.poll(async () => (await contentHeight()).set).toBeLessThan(wide);
+  await expect.poll(async () => {
+    const h = await contentHeight();
+    return Math.abs(h.set - h.content);
+  }).toBeLessThanOrEqual(1);
+  expect(await frame.locator(".cs-walkthrough").evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(468);
 });

@@ -89,9 +89,14 @@ if (embed) {
   // Tell the host page how tall the walkthrough is, so it can size the iframe.
   // The message contains only a number, so any origin may receive it.
   if (window.parent !== window) {
-    const report = () =>
-      window.parent.postMessage({ type: "cliscenes:height", height: document.documentElement.scrollHeight }, "*");
-    new ResizeObserver(report).observe(document.body);
+    // Measure the content rather than the viewport's scrollHeight, which can
+    // prevent an iframe from shrinking after its host increases its height.
+    const content = document.getElementById("root")!;
+    const report = () => {
+      const height = Math.ceil(content.getBoundingClientRect().height);
+      if (height > 0) window.parent.postMessage({ type: "cliscenes:height", height }, "*");
+    };
+    new ResizeObserver(report).observe(content);
   }
 }
 createRoot(document.getElementById("root")!).render(

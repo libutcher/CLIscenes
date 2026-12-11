@@ -15,7 +15,11 @@
 }
 
 .cs-app.cs-embedded body {
-  background: var(--cs-surface);
+  background: transparent;
+}
+
+.cs-app.cs-embedded #root {
+  display: flow-root;
 }
 
 .cs-page :focus-visible {

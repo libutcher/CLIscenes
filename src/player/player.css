@@ -8,14 +8,14 @@
 
 .cs-app,
 .cs-walkthrough {
-  --cs-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --cs-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --cs-font: var(--cliscenes-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  --cs-mono: var(--cliscenes-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   --cs-bg: #f6f7f9;
-  --cs-surface: #ffffff;
-  --cs-surface-muted: #eef0f3;
-  --cs-text: #1d2330;
-  --cs-text-muted: #5b6370;
-  --cs-border: #d6dae0;
+  --cs-surface: var(--cliscenes-surface, #ffffff);
+  --cs-surface-muted: var(--cliscenes-surface-muted, #eef0f3);
+  --cs-text: var(--cliscenes-text, #1d2330);
+  --cs-text-muted: var(--cliscenes-text-muted, #5b6370);
+  --cs-border: var(--cliscenes-border, #d6dae0);
   --cs-accent: #2457c5;
   --cs-accent-text: #ffffff;
   --cs-accent-soft: #e6edfb;
@@ -24,8 +24,26 @@
   --cs-success-soft: #e3f4e8;
   --cs-success-text: #1d5c30;
   --cs-focus: #1a4fd0;
-  --cs-radius: 10px;
+  --cs-radius: var(--cliscenes-radius, 8px);
   --cs-shadow: 0 8px 28px rgb(20 28 45 / 0.16);
+  --cs-terminal-bg: var(--cliscenes-terminal-bg, #f6f7f9);
+  --cs-terminal-text: var(--cliscenes-terminal-text, #1d2330);
+  --cs-terminal-0: var(--cliscenes-terminal-0, #24292f);
+  --cs-terminal-1: var(--cliscenes-terminal-1, #a40e26);
+  --cs-terminal-2: var(--cliscenes-terminal-2, #116329);
+  --cs-terminal-3: var(--cliscenes-terminal-3, #7d4e00);
+  --cs-terminal-4: var(--cliscenes-terminal-4, #0550ae);
+  --cs-terminal-5: var(--cliscenes-terminal-5, #6e40aa);
+  --cs-terminal-6: var(--cliscenes-terminal-6, #086b70);
+  --cs-terminal-7: var(--cliscenes-terminal-7, #424a53);
+  --cs-terminal-8: var(--cliscenes-terminal-8, #59636e);
+  --cs-terminal-9: var(--cliscenes-terminal-9, #a40e26);
+  --cs-terminal-10: var(--cliscenes-terminal-10, #116329);
+  --cs-terminal-11: var(--cliscenes-terminal-11, #7d4e00);
+  --cs-terminal-12: var(--cliscenes-terminal-12, #0550ae);
+  --cs-terminal-13: var(--cliscenes-terminal-13, #6e40aa);
+  --cs-terminal-14: var(--cliscenes-terminal-14, #086b70);
+  --cs-terminal-15: var(--cliscenes-terminal-15, #1d2330);
   color-scheme: light;
 }
 
@@ -36,11 +54,11 @@
   :root.cs-app:not([data-theme="light"]),
   :root:not([data-theme="light"]) .cs-walkthrough {
     --cs-bg: #12151b;
-    --cs-surface: #1b1f27;
-    --cs-surface-muted: #242a34;
-    --cs-text: #e7eaf0;
-    --cs-text-muted: #a3abb8;
-    --cs-border: #353c48;
+    --cs-surface: var(--cliscenes-surface, #1b1f27);
+    --cs-surface-muted: var(--cliscenes-surface-muted, #242a34);
+    --cs-text: var(--cliscenes-text, #e7eaf0);
+    --cs-text-muted: var(--cliscenes-text-muted, #a3abb8);
+    --cs-border: var(--cliscenes-border, #353c48);
     --cs-accent: #6f9bff;
     --cs-accent-text: #0b1530;
     --cs-accent-soft: #1f2d4d;
@@ -50,6 +68,24 @@
     --cs-success-text: #9fdcb0;
     --cs-focus: #9ab9ff;
     --cs-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+    --cs-terminal-bg: var(--cliscenes-terminal-bg, #12151b);
+    --cs-terminal-text: var(--cliscenes-terminal-text, #e7eaf0);
+    --cs-terminal-0: var(--cliscenes-terminal-0, #12151b);
+    --cs-terminal-1: var(--cliscenes-terminal-1, #ff8182);
+    --cs-terminal-2: var(--cliscenes-terminal-2, #7ee787);
+    --cs-terminal-3: var(--cliscenes-terminal-3, #e3b341);
+    --cs-terminal-4: var(--cliscenes-terminal-4, #79c0ff);
+    --cs-terminal-5: var(--cliscenes-terminal-5, #d2a8ff);
+    --cs-terminal-6: var(--cliscenes-terminal-6, #56d4dd);
+    --cs-terminal-7: var(--cliscenes-terminal-7, #bfc6d0);
+    --cs-terminal-8: var(--cliscenes-terminal-8, #919da9);
+    --cs-terminal-9: var(--cliscenes-terminal-9, #ff8182);
+    --cs-terminal-10: var(--cliscenes-terminal-10, #7ee787);
+    --cs-terminal-11: var(--cliscenes-terminal-11, #e3b341);
+    --cs-terminal-12: var(--cliscenes-terminal-12, #79c0ff);
+    --cs-terminal-13: var(--cliscenes-terminal-13, #d2a8ff);
+    --cs-terminal-14: var(--cliscenes-terminal-14, #56d4dd);
+    --cs-terminal-15: var(--cliscenes-terminal-15, #f0f3f6);
     color-scheme: dark;
   }
 }
@@ -57,11 +93,11 @@
 :root.cs-app[data-theme="dark"],
 :root[data-theme="dark"] .cs-walkthrough {
   --cs-bg: #12151b;
-  --cs-surface: #1b1f27;
-  --cs-surface-muted: #242a34;
-  --cs-text: #e7eaf0;
-  --cs-text-muted: #a3abb8;
-  --cs-border: #353c48;
+  --cs-surface: var(--cliscenes-surface, #1b1f27);
+  --cs-surface-muted: var(--cliscenes-surface-muted, #242a34);
+  --cs-text: var(--cliscenes-text, #e7eaf0);
+  --cs-text-muted: var(--cliscenes-text-muted, #a3abb8);
+  --cs-border: var(--cliscenes-border, #353c48);
   --cs-accent: #6f9bff;
   --cs-accent-text: #0b1530;
   --cs-accent-soft: #1f2d4d;
@@ -71,6 +107,24 @@
   --cs-success-text: #9fdcb0;
   --cs-focus: #9ab9ff;
   --cs-shadow: 0 8px 28px rgb(0 0 0 / 0.45);
+  --cs-terminal-bg: var(--cliscenes-terminal-bg, #12151b);
+  --cs-terminal-text: var(--cliscenes-terminal-text, #e7eaf0);
+  --cs-terminal-0: var(--cliscenes-terminal-0, #12151b);
+  --cs-terminal-1: var(--cliscenes-terminal-1, #ff8182);
+  --cs-terminal-2: var(--cliscenes-terminal-2, #7ee787);
+  --cs-terminal-3: var(--cliscenes-terminal-3, #e3b341);
+  --cs-terminal-4: var(--cliscenes-terminal-4, #79c0ff);
+  --cs-terminal-5: var(--cliscenes-terminal-5, #d2a8ff);
+  --cs-terminal-6: var(--cliscenes-terminal-6, #56d4dd);
+  --cs-terminal-7: var(--cliscenes-terminal-7, #bfc6d0);
+  --cs-terminal-8: var(--cliscenes-terminal-8, #919da9);
+  --cs-terminal-9: var(--cliscenes-terminal-9, #ff8182);
+  --cs-terminal-10: var(--cliscenes-terminal-10, #7ee787);
+  --cs-terminal-11: var(--cliscenes-terminal-11, #e3b341);
+  --cs-terminal-12: var(--cliscenes-terminal-12, #79c0ff);
+  --cs-terminal-13: var(--cliscenes-terminal-13, #d2a8ff);
+  --cs-terminal-14: var(--cliscenes-terminal-14, #56d4dd);
+  --cs-terminal-15: var(--cliscenes-terminal-15, #f0f3f6);
   color-scheme: dark;
 }
 
@@ -108,17 +162,29 @@
 
 .cs-walkthrough {
   display: grid;
-  gap: 14px;
-  padding: 16px;
+  gap: 12px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* One frame for the terminal and its controls. The surrounding documentation
+   supplies the page background, heading and spacing. */
+.cs-player {
+  min-width: 0;
   border: 1px solid var(--cs-border);
-  border-radius: calc(var(--cs-radius) + 4px);
+  border-radius: var(--cs-radius);
   background: var(--cs-surface);
 }
 
-.cs-embedded .cs-walkthrough {
+/* iframe hosts may supply their own border. Avoid a second frame inside it. */
+.cs-embedded .cs-player {
   border: 0;
   border-radius: 0;
-  padding: 12px;
+}
+
+.cs-walkthrough--loading {
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
 }
 
 .cs-title {
@@ -156,9 +222,9 @@
 
 .cs-terminal-pane {
   min-width: 0;
-  border-radius: var(--cs-radius);
+  border-radius: max(0px, calc(var(--cs-radius) - 1px)) max(0px, calc(var(--cs-radius) - 1px)) 0 0;
   overflow: hidden;
-  background: #121314;
+  background: var(--cs-terminal-bg);
 }
 
 /* The player scales its font to fill the terminal's width. Capping the width
@@ -170,13 +236,39 @@
   max-width: calc(var(--cs-terminal-cols, 80) * var(--cs-terminal-cell));
 }
 
-/* The orchestrator owns playback, so the player's own start button is hidden. */
-.cs-terminal .ap-overlay-start {
+/* The vendor stylesheet loads asynchronously. Match its specificity and
+   scope these rules to our terminal so its native controls cannot reappear. */
+.cs-terminal .ap-player .ap-overlay-start {
   display: none;
 }
-
-.cs-terminal .ap-player {
+.cs-terminal div.ap-wrapper div.ap-player {
   border-radius: 0;
+}
+.cs-embedded .cs-terminal-pane {
+  border-radius: 0;
+}
+
+/* Asciinema's theme variables are consumed by its text and SVG layers. Keep
+   recorded ANSI colors readable in either scheme without recreating the player. */
+.cs-terminal .ap-player.asciinema-player-theme-asciinema {
+  --term-color-background: var(--cs-terminal-bg);
+  --term-color-foreground: var(--cs-terminal-text);
+  --term-color-0: var(--cs-terminal-0);
+  --term-color-1: var(--cs-terminal-1);
+  --term-color-2: var(--cs-terminal-2);
+  --term-color-3: var(--cs-terminal-3);
+  --term-color-4: var(--cs-terminal-4);
+  --term-color-5: var(--cs-terminal-5);
+  --term-color-6: var(--cs-terminal-6);
+  --term-color-7: var(--cs-terminal-7);
+  --term-color-8: var(--cs-terminal-8);
+  --term-color-9: var(--cs-terminal-9);
+  --term-color-10: var(--cs-terminal-10);
+  --term-color-11: var(--cs-terminal-11);
+  --term-color-12: var(--cs-terminal-12);
+  --term-color-13: var(--cs-terminal-13);
+  --term-color-14: var(--cs-terminal-14);
+  --term-color-15: var(--cs-terminal-15);
 }
 
 .cs-external {
@@ -193,7 +285,7 @@
    absolute positioning, so a window taller than the terminal makes the stage
    grow rather than being clipped. On small screens it stacks below instead,
    so it never hides terminal text. */
-@media (min-width: 700px) {
+@container (min-width: 700px) {
   .cs-terminal-pane,
   .cs-external {
     grid-area: 1 / 1;
@@ -332,18 +424,18 @@
 
 .cs-controls {
   display: grid;
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid var(--cs-border);
 }
 
 .cs-progress {
   display: flex;
-  gap: 4px;
+  gap: 2px;
 }
 
 .cs-progress__segment {
   flex: 1;
-  height: 4px;
-  border-radius: 2px;
+  height: 2px;
   background: var(--cs-surface-muted);
   overflow: hidden;
 }
@@ -359,30 +451,53 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
+  gap: 6px 12px;
+  padding: 6px 10px;
 }
 
 .cs-controls__buttons {
   display: flex;
-  gap: 6px;
+  gap: 2px;
 }
 
 .cs-icon-button {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--cs-border);
-  border-radius: 8px;
-  background: var(--cs-surface);
-  color: var(--cs-text);
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cs-text-muted);
   cursor: pointer;
 }
 
 .cs-icon-button--primary {
-  border-color: var(--cs-accent);
-  background: var(--cs-accent);
-  color: var(--cs-accent-text);
+  background: var(--cs-surface-muted);
+  color: var(--cs-text);
+}
+
+.cs-icon-button:not(:disabled):not([aria-disabled="true"]):hover,
+.cs-copy:not(:disabled):hover {
+  background: var(--cs-surface-muted);
+  color: var(--cs-text);
+}
+
+.cs-copy {
+  min-height: 36px;
+  padding: 4px 9px;
+  border-color: transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cs-text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .cs-icon-button { width: 44px; height: 44px; }
+  .cs-copy { min-height: 44px; }
 }
 
 .cs-icon-button:disabled,
@@ -392,15 +507,17 @@
 }
 
 .cs-step-label {
-  flex: 1;
-  min-width: 200px;
+  flex: 1 1 10rem;
+  min-width: 0;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
 }
 
 .cs-step-count {
   color: var(--cs-text-muted);
   margin-right: 4px;
+  white-space: nowrap;
 }
 
 .cs-step-title {
