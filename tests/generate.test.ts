@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, writeFile, mkdir, rm, symlink } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile, mkdir, rm, symlink, cp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -48,6 +48,19 @@ describe("generator", () => {
     expect(image).toMatchObject({ src: "assets/figma-touch-id/prompt.svg" });
     await expect(readFile(path.join(dir, "assets/figma-touch-id/prompt.svg"))).resolves.toBeTruthy();
 
+  });
+
+  it("generates identical overlay paths from different checkout locations", async () => {
+    const first = path.join(await tempDir(), "demos");
+    const second = path.join(await tempDir(), "nested", "demos");
+    await cp(repoDemos, first, { recursive: true });
+    await cp(repoDemos, second, { recursive: true });
+    const a = await generateAll({ sourceDir: first, outDir: "unused", check: true });
+    const b = await generateAll({ sourceDir: second, outDir: "unused", check: true });
+    expect(a.map((demo) => demo.assets.map((asset) => asset.to))).toEqual(
+      b.map((demo) => demo.assets.map((asset) => asset.to)),
+    );
+    expect(a.map((demo) => demo.manifest)).toEqual(b.map((demo) => demo.manifest));
   });
 
   it("keeps same-named images in different folders apart", async () => {
