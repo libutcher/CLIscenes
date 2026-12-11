@@ -70,6 +70,28 @@ iframe.contentWindow.postMessage({ type: "cliscenes:set-theme", theme: "dark" },
 
 The Docusaurus and Mintlify examples below do this for you.
 
+### Styling the player
+
+The player uses a single, compact terminal frame and follows the selected light or dark mode, including the terminal's ANSI color palette. The iframe has a transparent page background so it fits into the host's layout; the host can add a border if desired.
+
+For a native React or Docusaurus component, optionally set inherited CSS custom properties on its surrounding element. The defaults still follow light/dark mode:
+
+```css
+.my-docs-walkthrough {
+  --cliscenes-font: system-ui, sans-serif;
+  --cliscenes-radius: 6px;
+  --cliscenes-surface: #ffffff;
+  --cliscenes-surface-muted: #f6f8fa;
+  --cliscenes-border: #d8dee4;
+  --cliscenes-text: #24292f;
+  --cliscenes-text-muted: #59636e;
+  --cliscenes-terminal-bg: #f6f8fa;
+  --cliscenes-terminal-text: #24292f;
+}
+```
+
+Set corresponding dark-mode overrides if you provide custom colors. The optional `--cliscenes-terminal-0` through `--cliscenes-terminal-15` properties override individual ANSI colors; ensure their contrast against your terminal background. Per-demo accents still come from the walkthrough's YAML theme. CSS custom properties don't cross iframe boundaries: iframe hosts use the light/dark message above, or supply a stylesheet in their own player build.
+
 ### Reduced motion
 
 Readers whose system asks for reduced motion automatically get `demo.reduced-motion.cast`, a recording where commands appear whole instead of being typed. Its timing is identical, so gates and overlays behave the same. Overlay animations are also turned off. Host pages don't need to do anything.

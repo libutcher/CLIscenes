@@ -78,26 +78,28 @@ export function Walkthrough({ demo, baseUrl, header = true, steps = true }: Walk
         </div>
       )}
 
-      <div className="cs-stage">
-        <div className="cs-terminal-pane">
-          <div
-            ref={terminalRef}
-            className="cs-terminal"
-            role="region"
-            aria-label="Terminal (text can be selected and copied)"
-            style={{ "--cs-terminal-cols": demo.terminal.cols } as React.CSSProperties}
+      <div className="cs-player">
+        <div className="cs-stage">
+          <div className="cs-terminal-pane">
+            <div
+              ref={terminalRef}
+              className="cs-terminal"
+              role="region"
+              aria-label="Terminal (text can be selected and copied)"
+              style={{ "--cs-terminal-cols": demo.terminal.cols } as React.CSSProperties}
+            />
+          </div>
+          <ExternalPane
+            state={state}
+            overlays={overlays}
+            baseUrl={baseUrl}
+            waiting={waiting}
+            onAction={onAction}
           />
         </div>
-        <ExternalPane
-          state={state}
-          overlays={overlays}
-          baseUrl={baseUrl}
-          waiting={waiting}
-          onAction={onAction}
-        />
-      </div>
 
-      <Controls demo={demo} state={state} playRef={playRef} orchestrator={orchestrator} />
+        <Controls demo={demo} state={state} playRef={playRef} orchestrator={orchestrator} />
+      </div>
       {steps && <StepList demo={demo} state={state} onSelect={(i) => void orchestrator?.goToStep(i)} />}
       <Announcer demo={demo} state={state} />
     </div>
